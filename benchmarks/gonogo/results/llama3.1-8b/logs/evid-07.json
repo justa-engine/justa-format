@@ -1,0 +1,122 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The archive catalogue says the letter was written in 1851.\nF2: The letter itself is dated 1851.\nF3: The author was born in 1820.\nF4: The letter is in French.\n\nQuestion: Was the letter written after the author was born?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_7pf17qwi",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The letter was written after the author was born.\",\"premises\":[\"F1\",\"F3\"],\"rule\":\"compare\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_7pf17qwi",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "The letter was written after the author was born."
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_w9xy5m0y",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The letter was written after the author was born.\",\"premises\":\"[\\\"F1\\\", \\\"F3\\\"]\",\"rule\":\"compare\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_w9xy5m0y",
+  "content": "ERROR: premises must be a non-empty list of IDs. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_he2r26i7",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F3\"],\"rule\":\"compare\",\"text\":\"The letter was written after the author was born.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_he2r26i7",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_gbd78sp6",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"rule\":\"compare\",\"text\":\"The letter was written after the author was born.\",\"premises\":[\"F2\",\"F3\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_gbd78sp6",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_mu6mqtjg",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F4\"],\"rule\":\"ignore\",\"text\":\"The letter is in French.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_mu6mqtjg",
+  "content": "C4"
+ },
+ {
+  "role": "assistant",
+  "content": "finish"
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The tank holds 240 litres.\nF2: The tank is 25% full.\nF3: The pump adds 12 litres per minute.\nF4: The pump is painted blue.\n\nQuestion: How many minutes until the tank is full?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_akwdoo66",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The tank will be full in 100 minutes.\",\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_akwdoo66",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_c31dppbi",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"premises\":[\"F3\"],\"rule\":\"compute\",\"text\":\"The pump adds 12 litres per minute.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_c31dppbi",
+  "content": "ERROR: missing argument 'claim'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_hijxlszg",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"C1\"],\"rule\":\"compute\",\"text\":\"The tank will be full in 20 minutes.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_hijxlszg",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_et0t0wri",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"text\":\"The pump is painted blue.\",\"premises\":[\"F3\",\"C2\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_et0t0wri",
+  "content": "ERROR: missing argument 'claim'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_k9kfd9hl",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_k9kfd9hl",
+  "content": "ERROR: missing argument 'claim'. No retries left; the task ends."
+ }
+]

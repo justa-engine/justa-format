@@ -1,0 +1,50 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Tom is older than Sara.\nF2: Sara is older than Li.\nF3: Li is older than Raj.\nF4: Raj lives in Pune.\n\nQuestion: Is Tom older than Raj?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_six9c1ty",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\",\"text\":\"Tom is older than Raj.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_six9c1ty",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_lh6f9dza",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"C1\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_lh6f9dza",
+  "content": "done"
+ }
+]

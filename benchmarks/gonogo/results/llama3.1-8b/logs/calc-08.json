@@ -1,0 +1,118 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Run 1 scored 60.\nF2: Run 2 scored 66.\nF3: Run 3 scored 75.\nF4: The target average is 65.\n\nQuestion: Does the average of the three runs meet the target?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_345ihtb9",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The average of the three runs is 67.\",\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_flzj0ug5",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The target average is 65.\",\"premises\":[\"F4\"],\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_sbzhjxj2",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The average of the three runs does not meet the target.\",\"premises\":[\"C1\",\"C2\"],\"rule\":\"apply_rule\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_345ihtb9",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_flzj0ug5",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_sbzhjxj2",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "The answer is: no"
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_z4o4ajpm",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":\"[\\\"F1\\\", \\\"F2\\\", \\\"F3\\\"]\",\"rule\":\"compute\",\"text\":\"The average of the three runs is 67.\"}"
+    }
+   },
+   {
+    "id": "call_lm1qj5of",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The target average is 65.\",\"premises\":\"[\\\"F4\\\"]\",\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_0eqizwuz",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The average of the three runs does not meet the target.\",\"premises\":\"[\\\"C1\\\", \\\"C2\\\"]\",\"rule\":\"apply_rule\"}"
+    }
+   },
+   {
+    "id": "call_w13m7yv8",
+    "index": 3,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"claim\":\"C3\",\"answer\":\"no\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_z4o4ajpm",
+  "content": "ERROR: premises must be a non-empty list of IDs. Fix the call and try once more."
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_lm1qj5of",
+  "content": "ERROR: premises must be a non-empty list of IDs. No retries left; the task ends."
+ }
+]

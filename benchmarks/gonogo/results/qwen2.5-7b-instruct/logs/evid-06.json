@@ -1,0 +1,58 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The sensor reads 3 degrees too high.\nF2: The sensor shows 41 degrees.\nF3: The safe limit is 40 degrees.\nF4: The sensor is in room 5.\n\nQuestion: Is the true temperature within the safe limit?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_icrfx2c2",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"F1\"],\"rule\":\"compute\",\"text\":\"The actual temperature is 41 - 3 = 38 degrees.\"}"
+    }
+   },
+   {
+    "id": "call_po9mw4i2",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"Since the actual temperature is 38 and the safe limit is 40, the true temperature is not within the safe limit.\",\"premises\":[\"F3\",\"C1\"],\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_x8cs5q6z",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"no\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_icrfx2c2",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_po9mw4i2",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_x8cs5q6z",
+  "content": "done"
+ }
+]

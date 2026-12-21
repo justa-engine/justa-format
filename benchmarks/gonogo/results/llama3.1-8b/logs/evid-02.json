@@ -1,0 +1,166 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The error log shows that request 991 failed at 14:05.\nF2: The monitoring chart shows that request 991 failed at 14:05.\nF3: The outage lasted from 14:00 to 14:10.\nF4: Request 991 came from Brazil.\n\nQuestion: Did request 991 fail during the outage?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_876ams4q",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The outage included the time when request 991 failed.\",\"premises\":[\"F1\",\"F3\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_kg6d7777",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"Request 991 failed during the outage.\",\"premises\":[\"F2\",\"F3\"],\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_xw3iblif",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"C1 and C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_876ams4q",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_kg6d7777",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_xw3iblif",
+  "content": "ERROR: unknown claim 'C1 and C2'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "The answer is yes."
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_mdum4ie9",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"rule\":\"compute\",\"text\":\"The outage included the time when request 991 failed.\",\"premises\":[\"F1\",\"F3\"]}"
+    }
+   },
+   {
+    "id": "call_nmdghzqc",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"F3\"],\"rule\":\"compare\",\"text\":\"Request 991 failed during the outage.\"}"
+    }
+   },
+   {
+    "id": "call_gluvgfrf",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"claim\":\"C1 and C2\",\"answer\":\"yes\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_mdum4ie9",
+  "content": "C3"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_nmdghzqc",
+  "content": "C4"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_gluvgfrf",
+  "content": "ERROR: unknown claim 'C1 and C2'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_itdw50am",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F3\"],\"rule\":\"compute\",\"text\":\"The outage included the time when request 991 failed.\"}"
+    }
+   },
+   {
+    "id": "call_p8tuu0yc",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"F3\"],\"rule\":\"compare\",\"text\":\"Request 991 failed during the outage.\"}"
+    }
+   },
+   {
+    "id": "call_bbdmifcv",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_itdw50am",
+  "content": "C5"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_p8tuu0yc",
+  "content": "C6"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_bbdmifcv",
+  "content": "ERROR: missing argument 'claim'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "The answer is yes."
+ }
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: If the alarm sounds, the building is evacuated.\nF2: If the building is evacuated, the exam is postponed.\nF3: The alarm sounded.\nF4: The exam has 40 questions.\n\nQuestion: Is the exam postponed?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_or8j96ir",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F3\"],\"rule\":\"compute\",\"text\":\"The building is evacuated.\"}"
+    }
+   },
+   {
+    "id": "call_z94a7y1q",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The exam is postponed.\",\"premises\":[\"F2\",\"C1\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_1yqaz5ao",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"The exam is postponed.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_or8j96ir",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_z94a7y1q",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_1yqaz5ao",
+  "content": "ERROR: unknown claim 'The exam is postponed.'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_jmd5fnhq",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_jmd5fnhq",
+  "content": "done"
+ }
+]

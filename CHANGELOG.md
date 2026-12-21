@@ -39,6 +39,9 @@ First public iteration.
   outcomes right. Transcripts are in
   `benchmarks/gonogo/results/qwen2.5-3b-instruct/`. Link accuracy is not checked
   yet, and the planned 8B model has not been run.
+- Go / no-go runs on `qwen2.5:7b-instruct` (22 of 30 outcomes right, In between)
+  and `llama3.1:8b` (0 of 30; it rarely calls the tools), with transcripts in
+  `benchmarks/gonogo/results/`. Link accuracy is not checked yet.
 - Tests: unit tests, Hypothesis property tests (merge laws, order independence,
   round trips), and a cross-check against the reference algorithm.
 
