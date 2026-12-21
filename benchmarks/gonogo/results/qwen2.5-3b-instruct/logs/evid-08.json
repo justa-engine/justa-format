@@ -1,0 +1,250 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Table 2 reports 48 correct answers.\nF2: Table 2 covers 60 questions.\nF3: The abstract claims 80% accuracy.\nF4: The paper uses five datasets.\n\nQuestion: Does the abstract's claim match table 2?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_5qyfozo5",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The abstract claims 80% accuracy.\",\"premises\":[\"F1\",\"F2\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_5qyfozo5",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_44if8cet",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C1\",\"premises\":[\"F3\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_44if8cet",
+  "content": "added support to C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_cuy4a5ts",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[],\"text\":\"Table 2 reports 48 correct answers and covers 60 questions.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_cuy4a5ts",
+  "content": "ERROR: premises must be a non-empty list of IDs. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_th18sndb",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"text\":\"Table 2 reports 48 correct answers and covers 60 questions.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_th18sndb",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_8uwvhplg",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"premises\":[\"F3\"],\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_8uwvhplg",
+  "content": "added support to C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_3wz1syp8",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F3\"],\"text\":\"The abstract claims 80% accuracy.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_3wz1syp8",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_cjkcltcx",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C3\",\"premises\":[\"F4\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_cjkcltcx",
+  "content": "added support to C3"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_tptigns0",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The percentage of correct answers in Table 2 is (48/60) * 100 = 80%.\",\"premises\":[\"F1\",\"F2\",\"F3\",\"F4\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_tptigns0",
+  "content": "C4"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_den7n7vw",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C4\",\"premises\":[\"F3\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_den7n7vw",
+  "content": "added support to C4"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_5bdzwonn",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F3\",\"F4\"],\"text\":\"The percentage of correct answers in Table 2 is (48/60) * 100 = 80%.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_5bdzwonn",
+  "content": "C5"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_jagr5gyj",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C5\",\"premises\":[\"F3\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_jagr5gyj",
+  "content": "added support to C5"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_luhvj9sl",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F3\",\"F4\"],\"text\":\"The abstract claims 80% accuracy.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_luhvj9sl",
+  "content": "C6"
+ }
+]

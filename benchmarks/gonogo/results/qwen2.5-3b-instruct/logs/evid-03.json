@@ -1,0 +1,64 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Study A has 120 patients.\nF2: Study B has 80 patients.\nF3: The two studies share no patients.\nF4: Study A was published in 2021.\n\nQuestion: How many different patients do the two studies cover?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_s2aqfhiz",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"How many different patients do the two studies cover?\",\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_s2aqfhiz",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_s35v16dr",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"How many different patients do the two studies cover?\",\"premises\":[\"F1\",\"F2\"]}"
+    }
+   },
+   {
+    "id": "call_xna4j9gn",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"claim\":\"How many different patients do the two studies cover?\",\"answer\":\"40\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_s35v16dr",
+  "content": "ERROR: unknown claim 'How many different patients do the two studies cover?'. Fix the call and try once more."
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_xna4j9gn",
+  "content": "ERROR: unknown claim 'How many different patients do the two studies cover?'. No retries left; the task ends."
+ }
+]

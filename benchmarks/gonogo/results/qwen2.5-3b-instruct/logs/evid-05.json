@@ -1,0 +1,106 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Commit 3f9c makes the loader fill null labels.\nF2: Run 42 used commit 3f9c.\nF3: Filling null labels changes the label counts.\nF4: Run 42 took 50 minutes.\n\nQuestion: Did run 42 use changed label counts?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_5oqjnlxz",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\",\"text\":\"Run 42 used commit 3f9c.\"}"
+    }
+   },
+   {
+    "id": "call_00xqzf50",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C1\",\"premises\":[\"F1\"]}"
+    }
+   },
+   {
+    "id": "call_0c38vmkd",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"Commit 3f9c made label counts null.\",\"premises\":[\"C1\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_mjer07ar",
+    "index": 3,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C2\",\"premises\":[\"F1\"]}"
+    }
+   },
+   {
+    "id": "call_ttgrjy1v",
+    "index": 4,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"C2\",\"F3\"],\"rule\":\"apply_rule\",\"text\":\"If commit 3f9c made label counts null, then run 42 used changed label counts.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_5oqjnlxz",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_00xqzf50",
+  "content": "added support to C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_0c38vmkd",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_mjer07ar",
+  "content": "added support to C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ttgrjy1v",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_n7x5uv1q",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"C3\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_n7x5uv1q",
+  "content": "done"
+ }
+]

@@ -34,6 +34,11 @@ First public iteration.
 - Conformance suite with 14 cases.
 - Go / no-go kit: 30 tasks, prompt, tool schemas, scorer, hand-check sheet, and
   a runner for any OpenAI-compatible server.
+- Go / no-go runner options: `--resume`, and one retry when a request times out.
+- First go / no-go result: `qwen2.5:3b-instruct` with a 12-turn cap got 4 of 30
+  outcomes right. Transcripts are in
+  `benchmarks/gonogo/results/qwen2.5-3b-instruct/`. Link accuracy is not checked
+  yet, and the planned 8B model has not been run.
 - Tests: unit tests, Hypothesis property tests (merge laws, order independence,
   round trips), and a cross-check against the reference algorithm.
 

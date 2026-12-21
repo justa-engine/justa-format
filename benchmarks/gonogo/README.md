@@ -21,6 +21,12 @@ python run.py --model llama3.1:8b --out runs.jsonl --log-dir logs/
 python score.py tasks.jsonl runs.jsonl
 ```
 
+Use `--max-turns` to cap the turns per task (default 30) and `--timeout` to set
+the seconds allowed per request (default 300). A request that times out is
+retried once; if it times out again, the task is recorded with an `error` field.
+If a run stops partway, add `--resume` to keep the finished tasks in `--out` and
+run only the rest.
+
 The runner rejects any call that names an unknown ID or uses a claim as its own
 premise. It sends the error back and allows one retry. The `rejected` count in
 each line of `runs.jsonl` records how often this happened.
@@ -68,5 +74,11 @@ not a publishable result: 24 of 30 has a 95% Wilson interval of about 63% to 90%
 
 ## Results
 
-No model has been run yet. Results will be added here and to `results/`,
-including failures.
+Each run is kept in `results/`, failures included.
+
+| Model | Outcomes right | Essential | One of two | Irrelevant | Fact recall / precision | Link accuracy | Reading |
+|---|---|---|---|---|---|---|---|
+| [`qwen2.5:3b-instruct`](results/qwen2.5-3b-instruct/) (3B, 12-turn cap) | 4/30 | 3/18 | 0/7 | 1/5 | 25% / 93% | not checked yet | Rethink for this model. It mostly passes claim text where the tools expect claim IDs. |
+
+The planned 8B model has not been run yet, so the go / no-go decision is still
+open.

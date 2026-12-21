@@ -1,0 +1,64 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: One server handles 300 requests per second.\nF2: Peak load is 2,100 requests per second.\nF3: One spare server is always kept on top of those needed.\nF4: The servers were bought in 2024.\n\nQuestion: How many servers are needed at peak, including the spare?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_95hyxntq",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\",\"text\":\"How many servers are needed at peak, including the spare?\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_95hyxntq",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_7xmzc86b",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"How many servers are needed at peak, including the spare?\",\"premises\":[\"F1\",\"F2\"]}"
+    }
+   },
+   {
+    "id": "call_2vkqkt7o",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":\"[\\\"C1\\\",\\\"F2\\\"]\",\"rule\":\"compute\",\"text\":\"How many servers are needed at peak, including the spare?\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_7xmzc86b",
+  "content": "ERROR: unknown claim 'How many servers are needed at peak, including the spare?'. Fix the call and try once more."
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_2vkqkt7o",
+  "content": "ERROR: premises must be a non-empty list of IDs. No retries left; the task ends."
+ }
+]

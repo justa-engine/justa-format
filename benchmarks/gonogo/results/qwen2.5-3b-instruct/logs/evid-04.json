@@ -1,0 +1,62 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The treated group has a mean of 4.2.\nF2: The control group has a mean of 3.1.\nF3: The protocol calls a difference above 1.0 meaningful.\nF4: The report has 12 pages.\n\nQuestion: Is the difference meaningful under the protocol?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_mntknphh",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_dchozw0g",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"The treated group has a mean of 4.2 and the control group has a mean of 3.1.\",\"premises\":[]}"
+    }
+   },
+   {
+    "id": "call_3slgv5cu",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"C1\"],\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_6j0h5pcc",
+    "index": 3,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"C1\",\"F3\"],\"rule\":\"apply_rule\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_mntknphh",
+  "content": "ERROR: missing argument 'text'. Fix the call and try once more."
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_dchozw0g",
+  "content": "ERROR: unknown claim 'The treated group has a mean of 4.2 and the control group has a mean of 3.1.'. No retries left; the task ends."
+ }
+]

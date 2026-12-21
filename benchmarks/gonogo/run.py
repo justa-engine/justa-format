@@ -121,8 +121,15 @@ def chat(base_url: str, api_key: str, payload: dict, timeout: float) -> dict:
         data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read())
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read())
+        except TimeoutError:
+            if attempt:
+                raise
+            print("request timed out; retrying once", file=sys.stderr)
+    raise AssertionError("unreachable")
 
 
 def run_task(task: dict, args: argparse.Namespace, system: str, tools: list) -> tuple[dict, list]:
@@ -165,6 +172,7 @@ def main() -> int:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-turns", type=int, default=30)
     p.add_argument("--timeout", type=float, default=300.0)
+    p.add_argument("--resume", action="store_true", help="keep finished tasks in --out and run only the rest")
     args = p.parse_args()
 
     system = (HERE / "prompt.txt").read_text(encoding="utf-8")
@@ -173,13 +181,19 @@ def main() -> int:
     if args.log_dir:
         Path(args.log_dir).mkdir(parents=True, exist_ok=True)
 
+    finished: set[str] = set()
+    if args.resume and Path(args.out).exists():
+        lines = Path(args.out).read_text(encoding="utf-8").splitlines()
+        finished = {json.loads(line)["id"] for line in lines if line.strip()}
     rejected = 0
-    with open(args.out, "w", encoding="utf-8") as out:
+    with open(args.out, "a" if finished else "w", encoding="utf-8") as out:
         for task in tasks:
+            if task["id"] in finished:
+                continue
             start = time.time()
             try:
                 record, messages = run_task(task, args, system, tools)
-            except (urllib.error.URLError, KeyError, json.JSONDecodeError) as exc:
+            except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
                 print(f"{task['id']}: request failed: {exc}", file=sys.stderr)
                 record, messages = TaskState(task).record(task["id"], args.model), []
                 record["error"] = str(exc)

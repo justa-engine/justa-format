@@ -1,0 +1,7 @@
+essential    3/18
+irrelevant   1/5
+one of two   0/7
+outcomes     4/30
+answers      5/30
+fact recall  25%
+fact precision 93%
