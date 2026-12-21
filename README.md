@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.jpg" alt="Justa logo" width="260"></p>
+
 # Justa
 
 [![CI](https://github.com/justa-engine/justa-format/actions/workflows/ci.yml/badge.svg)](https://github.com/justa-engine/justa-format/actions/workflows/ci.yml)
