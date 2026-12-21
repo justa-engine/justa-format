@@ -1,0 +1,5 @@
+{"agent":"a","id":"sha256:6c64ffbbaf4caafc5afb749722274b6ba08b1c57bea04672ef2096df92a94c51","label":"r1","prev":"sha256:3f5531f8d9f0c331c1f4f42c21eb51b2242ef80deeea74e4441d1404b26857db","reason":"found 40 duplicates","target":"sha256:4aa65a997496edeb1f0ed408c8fed390f79c84a095e1df4c6d1ed5d1ae05e2d0","type":"retract"}
+{"id":"sha256:9a69371d2c4888033ab353be42e5573918fbb0c6832699df9521832586538f5e","text":"the dataset has no duplicates","type":"statement"}
+{"agent":"a","basis":"assumed","id":"sha256:4aa65a997496edeb1f0ed408c8fed390f79c84a095e1df4c6d1ed5d1ae05e2d0","label":"a1","stmt":"sha256:9a69371d2c4888033ab353be42e5573918fbb0c6832699df9521832586538f5e","type":"assert"}
+{"id":"sha256:16f2cb91ed87b7e7092805d8b460bc20c5275ce6ff29d3e7bcae6ea10e7ce898","text":"the split is clean","type":"statement"}
+{"agent":"a","concl":"sha256:16f2cb91ed87b7e7092805d8b460bc20c5275ce6ff29d3e7bcae6ea10e7ce898","id":"sha256:3f5531f8d9f0c331c1f4f42c21eb51b2242ef80deeea74e4441d1404b26857db","label":"c1","premises":["sha256:9a69371d2c4888033ab353be42e5573918fbb0c6832699df9521832586538f5e"],"prev":"sha256:4aa65a997496edeb1f0ed408c8fed390f79c84a095e1df4c6d1ed5d1ae05e2d0","type":"justify"}

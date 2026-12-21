@@ -1,0 +1,9 @@
+{
+  "description": "A statement that rebuts itself is UNDECIDED.",
+  "input": "13-self-attack.justa",
+  "status": {
+    "author-only": {
+      "p": "UNDECIDED"
+    }
+  }
+}

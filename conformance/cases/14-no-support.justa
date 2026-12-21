@@ -1,0 +1,5 @@
+%justa 0.1
+agent a
+
+s1 statement "the build is green"
+c1 derived "we can release" @a from=s1

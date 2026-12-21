@@ -1,0 +1,12 @@
+{
+  "description": "A second, independent justification brings c2 back to IN; c1 stays OUT.",
+  "input": "02-second-support.justa",
+  "status": {
+    "author-only": {
+      "a1": "OUT",
+      "c1": "OUT",
+      "c2": "IN",
+      "c3": "IN"
+    }
+  }
+}

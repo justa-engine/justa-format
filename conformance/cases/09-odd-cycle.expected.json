@@ -1,0 +1,11 @@
+{
+  "description": "An odd cycle of rebuttals leaves every member UNDECIDED.",
+  "input": "09-odd-cycle.justa",
+  "status": {
+    "author-only": {
+      "p": "UNDECIDED",
+      "q": "UNDECIDED",
+      "r": "UNDECIDED"
+    }
+  }
+}

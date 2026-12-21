@@ -1,0 +1,11 @@
+{
+  "description": "A challenge counts only if its source holds: c is reinstated because its attacker b is OUT.",
+  "input": "10-reinstatement.justa",
+  "status": {
+    "author-only": {
+      "pa": "IN",
+      "pb": "OUT",
+      "pc": "IN"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "description": "A conclusion that rests on an UNDECIDED premise is UNDECIDED.",
+  "input": "12-undecided-propagates.justa",
+  "status": {
+    "author-only": {
+      "p": "UNDECIDED",
+      "q": "UNDECIDED",
+      "c1": "UNDECIDED"
+    }
+  }
+}

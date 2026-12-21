@@ -1,0 +1,12 @@
+{
+  "description": "An undercut defeats one inference, not its premises and not other inferences from them.",
+  "input": "05-undercut.justa",
+  "status": {
+    "author-only": {
+      "o1": "IN",
+      "c1": "OUT",
+      "c2": "IN",
+      "o2": "IN"
+    }
+  }
+}

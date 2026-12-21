@@ -1,0 +1,8 @@
+%justa 0.1
+agent planner
+agent checker
+
+a1 assumed "rows with null labels were dropped" @planner
+o3 observed "commit 3f9c fills null labels" @checker
+x1 rebuts a1 with=o3 @checker
+r1 retracts x1 @checker reason="3f9c was reverted before the run"

@@ -1,0 +1,7 @@
+%justa 0.1
+agent a
+
+a1 assumed "the server is in eu-west" @a
+r1 retracts a1 @a reason="wrong region"
+r2 retracts r1 @a reason="the region was right after all"
+c1 derived "latency to Dublin is low" @a from=a1

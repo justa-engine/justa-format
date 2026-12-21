@@ -1,0 +1,8 @@
+%justa 0.1
+agent a
+
+pa observed "a" @a
+pb observed "b" @a
+pc observed "c" @a
+x1 rebuts pb with=pa @a
+x2 rebuts pc with=pb @a

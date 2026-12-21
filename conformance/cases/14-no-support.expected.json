@@ -1,0 +1,10 @@
+{
+  "description": "A statement nobody asserts is OUT, and so is anything resting on it.",
+  "input": "14-no-support.justa",
+  "status": {
+    "author-only": {
+      "s1": "OUT",
+      "c1": "OUT"
+    }
+  }
+}

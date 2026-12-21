@@ -1,0 +1,5 @@
+%justa 0.1
+agent a
+
+p observed "this sentence is false" @a
+x1 rebuts p with=p @a

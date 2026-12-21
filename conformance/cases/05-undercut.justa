@@ -1,0 +1,9 @@
+%justa 0.1
+agent a
+agent b
+
+o1 observed "the sample mean is 4.2" @a
+c1 derived "the treatment works" @a from=o1 rule=apply_rule
+c2 derived "the sample mean exceeds 4" @a from=o1 rule=compare
+o2 observed "the sample was not randomised" @b
+x1 undercuts c1 with=o2 @b

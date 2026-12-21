@@ -1,0 +1,10 @@
+{
+  "description": "A retracted challenge no longer applies.",
+  "input": "11-retracted-challenge.justa",
+  "status": {
+    "author-only": {
+      "a1": "IN",
+      "o3": "IN"
+    }
+  }
+}

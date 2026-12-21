@@ -1,0 +1,29 @@
+[
+  {"type": "function", "function": {
+    "name": "derive",
+    "description": "Record a new conclusion. Returns its ID, such as C1.",
+    "parameters": {"type": "object", "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string", "description": "The conclusion, as one sentence"},
+        "premises": {"type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[FC][0-9]+$"}},
+        "rule": {"type": "string", "enum": ["compute", "compare", "apply_rule", "combine"]}},
+      "required": ["text", "premises", "rule"]}}},
+  {"type": "function", "function": {
+    "name": "add_support",
+    "description": "Record a second, independent way to reach an existing claim.",
+    "parameters": {"type": "object", "additionalProperties": false,
+      "properties": {
+        "claim": {"type": "string", "pattern": "^C[0-9]+$"},
+        "premises": {"type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[FC][0-9]+$"}}},
+      "required": ["claim", "premises"]}}},
+  {"type": "function", "function": {
+    "name": "finish",
+    "description": "Give the final answer and the claim that states it.",
+    "parameters": {"type": "object", "additionalProperties": false,
+      "properties": {
+        "answer": {"type": "string"},
+        "claim": {"type": "string", "pattern": "^C[0-9]+$"}},
+      "required": ["answer", "claim"]}}}
+]

@@ -1,0 +1,10 @@
+{
+  "description": "Retracting a retraction restores the original act.",
+  "input": "08-retract-retraction.justa",
+  "status": {
+    "author-only": {
+      "a1": "IN",
+      "c1": "IN"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+"""The go / no-go kit: task set, scorer, runner tool handling, engine cross-check."""
+
+import importlib.util
+import json
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from justa_format.bench import outcome_by_engine, score, support_sets, withdrawal_scores
+from justa_format.bench.gonogo import holds
+
+KIT = Path(__file__).resolve().parents[1] / "benchmarks" / "gonogo"
+TASKS = [json.loads(line) for line in (KIT / "tasks.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def oracle(task):
+    return {"id": task["id"], "answer": task["answer"], "claim": "C1", "links": {"C1": task["needs"]}}
+
+
+def link_everything(task):
+    return {"id": task["id"], "answer": task["answer"], "claim": "C1", "links": {"C1": [sorted(task["facts"])]}}
+
+
+def kind(task):
+    gold = [set(s) for s in task["needs"]]
+    if not any(task["withdraw"] not in s for s in gold):
+        return "essential"
+    return "one of two" if task["withdraw"] in set().union(*gold) else "irrelevant"
+
+
+def test_task_counts():
+    assert len(TASKS) == 30
+    assert Counter(map(kind, TASKS)) == {"essential": 18, "one of two": 7, "irrelevant": 5}
+
+
+def test_oracle_scores_30():
+    result = score(TASKS, {t["id"]: oracle(t) for t in TASKS})
+    assert result["outcomes"] == (30, 30)
+    assert result["fact_recall"] == result["fact_precision"] == 1.0
+
+
+def test_link_everything_scores_18_and_fails_the_informative_rows():
+    result = score(TASKS, {t["id"]: link_everything(t) for t in TASKS})
+    assert result["outcomes"] == (18, 30)
+    assert result["by_kind"]["one of two"] == (0, 7)
+    assert result["by_kind"]["irrelevant"] == (0, 5)
+    assert result["fact_recall"] == 1.0
+
+
+def test_standalone_score_script_agrees(tmp_path):
+    runs = tmp_path / "runs.jsonl"
+    runs.write_text("\n".join(json.dumps(link_everything(t)) for t in TASKS), encoding="utf-8")
+    out = subprocess.run(
+        [sys.executable, str(KIT / "score.py"), str(KIT / "tasks.jsonl"), str(runs)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "outcomes     18/30" in out
+    assert "one of two   0/7" in out
+
+
+def test_engine_agrees_with_support_sets_on_oracle_and_baseline():
+    for task in TASKS:
+        for run in (oracle(task), link_everything(task)):
+            got = support_sets(run["claim"], run["links"])
+            supported, after = outcome_by_engine(task["facts"], run["links"], run["claim"], task["withdraw"])
+            assert supported == bool(got)
+            assert after == (bool(got) and holds(got, task["withdraw"]))
+
+
+ids = st.sampled_from(["F1", "F2", "F3", "F4", "C1", "C2", "C3"])
+links = st.dictionaries(
+    st.sampled_from(["C1", "C2", "C3"]),
+    st.lists(st.lists(ids, min_size=1, max_size=3, unique=True), min_size=1, max_size=2),
+    max_size=3,
+)
+
+
+@settings(max_examples=300)
+@given(links, st.sampled_from(["C1", "C2", "C3"]), st.sampled_from(["F1", "F2", "F3", "F4"]))
+def test_engine_agrees_with_support_sets_on_random_links(lk, claim, withdrawn):
+    got = support_sets(claim, lk)
+    supported, after = outcome_by_engine(["F1", "F2", "F3", "F4"], lk, claim, withdrawn)
+    assert supported == bool(got)
+    assert after == (bool(got) and holds(got, withdrawn))
+
+
+def _runner():
+    spec = importlib.util.spec_from_file_location("gonogo_run", KIT / "run.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_runner_tool_handling():
+    run = _runner()
+    task = next(t for t in TASKS if t["id"] == "calc-03")
+    s = run.TaskState(task)
+    assert s.handle("derive", '{"text": "B scores 77", "premises": ["F1", "F2"], "rule": "compute"}') == "C1"
+    assert s.handle("derive", {"text": "C scores 74", "premises": ["C1", "F3"], "rule": "compute"}) == "C2"
+    assert s.handle("add_support", {"claim": "C2", "premises": ["C2"]}).startswith("ERROR")
+    assert s.handle("add_support", {"claim": "C2", "premises": ["C9"]}).endswith("No retries left; the task ends.")
+    assert s.done and s.rejected == 2
+    s2 = run.TaskState(task)
+    s2.handle("derive", {"text": "x", "premises": ["F1"]})
+    assert s2.handle("finish", {"answer": "74", "claim": "C1"}) == "done"
+    rec = s2.record("calc-03", "m")
+    assert rec["links"] == {"C1": [["F1"]]} and rec["answer"] == "74"
+    assert "F4: Model C has 7 billion parameters." in run.user_message(task)
+
+
+def test_withdrawal_metrics():
+    m = withdrawal_scores({"a", "b"}, {"b", "c"}, {"a", "b", "c", "d"})
+    assert (m.recall, m.precision, m.wrongly_dropped) == (0.5, 0.5, 0.5)

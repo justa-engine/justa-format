@@ -1,0 +1,10 @@
+{
+  "description": "Circular support is no support.",
+  "input": "04-circular-support.justa",
+  "status": {
+    "author-only": {
+      "s1": "OUT",
+      "s2": "OUT"
+    }
+  }
+}

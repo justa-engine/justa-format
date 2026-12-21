@@ -1,0 +1,10 @@
+{
+  "description": "A retraction that arrives before its target still applies: the file lists the retraction first.",
+  "input": "06-retract-before-target.jsonl",
+  "status": {
+    "author-only": {
+      "a1": "OUT",
+      "c1": "OUT"
+    }
+  }
+}

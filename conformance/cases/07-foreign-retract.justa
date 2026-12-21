@@ -1,0 +1,7 @@
+%justa 0.1
+agent planner
+agent checker
+
+a1 assumed "the cache is warm" @planner
+c1 derived "the first request is fast" @planner from=a1
+r1 retracts a1 @checker reason="cache was flushed"

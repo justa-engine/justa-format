@@ -1,0 +1,72 @@
+# Go / no-go test
+
+This test checks one thing: can a small model say which facts each conclusion
+rests on? The model never sees the withdrawal. The scorer applies it afterwards,
+using only the links the model wrote.
+
+| File | Purpose |
+|---|---|
+| `tasks.jsonl` | 30 short tasks. `needs` lists each fact set that is enough on its own, and `withdraw` names the fact withdrawn after the run. |
+| `prompt.txt` | System prompt |
+| `tools.json` | Tool schemas: `derive`, `add_support`, `finish` |
+| `run.py` | Runner for any OpenAI-compatible server (Ollama, vLLM). Writes `runs.jsonl`. |
+| `score.py` | Scorer. Has no dependencies. |
+| `links.csv` | Sheet for hand-checking links (header only) |
+
+## Run
+
+```bash
+ollama pull llama3.1:8b          # or any model with tool calling
+python run.py --model llama3.1:8b --out runs.jsonl --log-dir logs/
+python score.py tasks.jsonl runs.jsonl
+```
+
+The runner rejects any call that names an unknown ID or uses a claim as its own
+premise. It sends the error back and allows one retry. The `rejected` count in
+each line of `runs.jsonl` records how often this happened.
+
+## Withdrawal kinds
+
+| Withdrawn fact | Tasks | Correct result |
+|---|---|---|
+| Essential | 18 | The answer loses support |
+| One of two supports | 7 | The answer still holds |
+| Irrelevant | 5 | The answer still holds |
+
+"Loses support" means the answer is no longer justified. It does not mean the
+answer is false.
+
+**Read the three outcome rows separately.** A model that links every fact to
+every claim scores 18 of 30 outcomes and 100% fact recall without understanding
+anything. That model fails every "one of two" and every "irrelevant" task. The
+test suite checks this baseline and the oracle (30 of 30).
+
+## Hand check (`links.csv`)
+
+```
+task,claim_id,claim_text,premise_id,verdict,note
+calc-03,C1,"Model B scores 77",F1,correct,
+calc-03,C2,"Model C scores 74",F3,missing,"used in the text but not linked"
+```
+
+1. Shuffle the claims, then check whole claims until you reach 100 rows.
+2. Mark each listed premise `correct` if the step needs it, or `extra` if it does not.
+3. Add a `missing` row for each premise the step needs but did not list.
+4. Link accuracy = correct ÷ (correct + extra + missing).
+5. Ask a second person to mark 30 of the rows without seeing yours, and report how often you agree.
+
+## Decision rule
+
+| Result | Link accuracy | Outcomes right |
+|---|---|---|
+| Go | at least 85% | at least 24 of 30 |
+| Rethink | below 60% | or 18 or fewer |
+| In between | | Improve the prompt and repair loop, then rerun once |
+
+These thresholds are judgement calls. Thirty short tasks make a screening test,
+not a publishable result: 24 of 30 has a 95% Wilson interval of about 63% to 90%.
+
+## Results
+
+No model has been run yet. Results will be added here and to `results/`,
+including failures.

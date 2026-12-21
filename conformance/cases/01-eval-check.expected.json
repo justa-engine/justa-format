@@ -1,0 +1,14 @@
+{
+  "description": "The worked example from the specification. The checker never mentions c1 or c2, yet both fall.",
+  "input": "01-eval-check.justa",
+  "status": {
+    "author-only": {
+      "o1": "IN",
+      "o2": "IN",
+      "a1": "OUT",
+      "c1": "OUT",
+      "c2": "OUT",
+      "o3": "IN"
+    }
+  }
+}

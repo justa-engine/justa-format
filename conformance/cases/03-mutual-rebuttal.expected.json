@@ -1,0 +1,10 @@
+{
+  "description": "Two claims that rebut each other are both UNDECIDED.",
+  "input": "03-mutual-rebuttal.justa",
+  "status": {
+    "author-only": {
+      "p": "UNDECIDED",
+      "q": "UNDECIDED"
+    }
+  }
+}

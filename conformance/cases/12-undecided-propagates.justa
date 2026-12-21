@@ -1,0 +1,9 @@
+%justa 0.1
+agent a
+agent b
+
+p observed "the deadline is Friday" @a
+q observed "the deadline is Monday" @b
+x1 rebuts p with=q @b
+x2 rebuts q with=p @a
+c1 derived "the report is late" @a from=p

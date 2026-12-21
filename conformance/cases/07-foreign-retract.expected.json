@@ -1,0 +1,14 @@
+{
+  "description": "Under author-only, an agent cannot retract another agent's act; under any, it can.",
+  "input": "07-foreign-retract.justa",
+  "status": {
+    "author-only": {
+      "a1": "IN",
+      "c1": "IN"
+    },
+    "any": {
+      "a1": "OUT",
+      "c1": "OUT"
+    }
+  }
+}

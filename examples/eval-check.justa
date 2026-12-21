@@ -1,0 +1,12 @@
+%justa 0.1
+agent planner
+agent checker
+
+# The planner reports a result; the checker finds that one assumption is false.
+o1  observed "eval script printed accuracy 0.87"           @planner src=atif:run42#7
+o2  observed "baseline accuracy is 0.81"                   @planner src=atif:run42#9
+a1  assumed  "rows with null labels were dropped"          @planner
+c1  derived  "accuracy on clean rows is 0.87"              @planner from=o1,a1 rule=compute
+c2  derived  "the model beats the baseline"                @planner from=c1,o2 rule=compare
+o3  observed "commit 3f9c fills null labels with the mode" @checker src=git:3f9c
+x1  rebuts a1 with=o3                                      @checker

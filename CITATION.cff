@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Justa, please cite it as below."
+title: "Justa: a file format and engine for reasoning that can be withdrawn"
+type: software
+# TODO before release: replace the alias with given-names, family-names and an ORCID.
+authors:
+  - alias: GIND123
+repository-code: "https://github.com/justa-engine/justa-format"
+license: Apache-2.0
+version: 0.1.0.dev0
+date-released: "2026-12-21"
+keywords:
+  - argumentation
+  - truth maintenance
+  - provenance
+  - LLM agents
+  - well-founded semantics

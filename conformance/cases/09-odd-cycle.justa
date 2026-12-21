@@ -1,0 +1,9 @@
+%justa 0.1
+agent a
+
+p observed "p" @a
+q observed "q" @a
+r observed "r" @a
+x1 rebuts q with=p @a
+x2 rebuts r with=q @a
+x3 rebuts p with=r @a

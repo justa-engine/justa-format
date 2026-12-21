@@ -1,0 +1,7 @@
+%justa 0.1
+agent a
+
+s1 statement "x holds"
+s2 statement "y holds"
+j1 supports s1 from=s2 @a
+j2 supports s2 from=s1 @a
