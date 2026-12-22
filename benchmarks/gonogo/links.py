@@ -162,6 +162,13 @@ def agreement(first, second):
     return same, len(keys)
 
 
+def unmarked_note(first_blank, second_blank):
+    parts = [
+        f"{n} unmarked rows in the {name} sheet" for n, name in ((first_blank, "first"), (second_blank, "second")) if n
+    ]
+    return "; ".join(parts)
+
+
 def decide(acc, outcomes):
     if acc < 0.60 or (outcomes is not None and outcomes <= 18):
         return "rethink"
@@ -185,9 +192,13 @@ def cmd_score(args):
     print(f"link accuracy  {acc:.0%}")
     if args.second:
         second = read_rows(args.second)
-        tally(second)
-        same, total = agreement(rows, second)
-        print(f"agreement      {same}/{total}" + (f" ({same / total:.0%})" if total else ""))
+        _, second_blank = tally(second)
+        if second_blank or blank:
+            # A blank verdict on either side would count as a disagreement.
+            print("agreement      not yet: " + unmarked_note(blank, second_blank))
+        else:
+            same, total = agreement(rows, second)
+            print(f"agreement      {same}/{total}" + (f" ({same / total:.0%})" if total else ""))
     if blank:
         print("decision       not yet: some rows are unmarked")
     else:

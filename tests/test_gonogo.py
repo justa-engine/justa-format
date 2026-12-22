@@ -161,3 +161,14 @@ def test_hand_check_scoring():
         assert "maybe" in str(e)
     else:
         raise AssertionError("unknown verdict accepted")
+
+
+def test_hand_check_agreement_waits_for_second_sheet(tmp_path, capsys):
+    links = _links()
+    row = lambda p, v: {"task": "t", "claim_id": "C1", "premise_id": p, "verdict": v, "note": ""}  # noqa: E731
+    links.write_rows(tmp_path / "first.csv", [{**row("F1", "correct"), "claim_text": ""}])
+    links.write_rows(tmp_path / "second.csv", [{**row("F1", ""), "claim_text": ""}])
+    links.main(["score", str(tmp_path / "first.csv"), "--second", str(tmp_path / "second.csv")])
+    out = capsys.readouterr().out
+    assert "not yet: 1 unmarked rows in the second sheet" in out
+    assert "0/1" not in out
