@@ -11,7 +11,10 @@ using only the links the model wrote.
 | `tools.json` | Tool schemas: `derive`, `add_support`, `finish` |
 | `run.py` | Runner for any OpenAI-compatible server (Ollama, vLLM). Writes `runs.jsonl`. |
 | `score.py` | Scorer. Has no dependencies. |
-| `links.csv` | Sheet for hand-checking links (header only) |
+| `links.csv` | Hand-check sheet: 100 rows from the qwen2.5:7b-instruct run, verdicts blank |
+| `links-second.csv` | The second person's 30 rows (whole claims taken from `links.csv`), verdicts blank |
+| `links-context.md` | Facts, question and the model's claims for each task in the sheets. No gold labels. |
+| `links.py` | Builds the sheets from a run and scores them once marked. Has no dependencies. |
 
 ## Run
 
@@ -60,6 +63,23 @@ calc-03,C2,"Model C scores 74",F3,missing,"used in the text but not linked"
 3. Add a `missing` row for each premise the step needs but did not list.
 4. Link accuracy = correct ÷ (correct + extra + missing).
 5. Ask a second person to mark 30 of the rows without seeing yours, and report how often you agree.
+
+`links.py sheet` has already done step 1 for the qwen2.5:7b-instruct run
+(seed 0): it shuffled the claims and took whole claims until it reached 100
+rows. Read each task in `links-context.md` before marking its rows. Do not
+look at `needs` in `tasks.jsonl` while marking.
+
+The second person marks `links-second.csv`. Keep the first sheet's verdicts
+off the shared branch until the second sheet is committed, so neither person
+sees the other's marks. Then:
+
+```bash
+python links.py score links.csv --second links-second.csv --outcomes 22
+```
+
+This prints the counts, link accuracy, agreement and the decision.
+`--outcomes` is the outcome count from `score.py`. The script refuses to
+rebuild a sheet that already has verdicts.
 
 ## Decision rule
 

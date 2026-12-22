@@ -117,3 +117,47 @@ def test_runner_tool_handling():
 def test_withdrawal_metrics():
     m = withdrawal_scores({"a", "b"}, {"b", "c"}, {"a", "b", "c", "d"})
     assert (m.recall, m.precision, m.wrongly_dropped) == (0.5, 0.5, 0.5)
+
+
+def _links():
+    spec = importlib.util.spec_from_file_location("gonogo_links", KIT / "links.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_hand_check_sheets_take_whole_claims():
+    links = _links()
+    runs = [{"id": t["id"], "texts": {}, "links": {"C1": t["needs"], "C2": [["C1"]]}} for t in TASKS]
+    main, second = links.build(runs, rows=100, second=30, seed=0)
+    assert (main, second) == links.build(runs, rows=100, second=30, seed=0)
+    assert 100 <= len(main) < 105 and 30 <= len(second) < 35
+    claim = lambda rows: {(r["task"], r["claim_id"]) for r in rows}  # noqa: E731
+    assert claim(second) <= claim(main)
+    for key in claim(main):
+        run = next(r for r in runs if r["id"] == key[0])
+        listed = [r["premise_id"] for r in main if (r["task"], r["claim_id"]) == key]
+        assert listed == links.premises(run["links"][key[1]])
+    assert all(r["verdict"] == "" for r in main + second)
+
+
+def test_hand_check_scoring():
+    links = _links()
+    row = lambda p, v: {"task": "t", "claim_id": "C1", "premise_id": p, "verdict": v}  # noqa: E731
+    first = [row("F1", "correct"), row("F2", "extra"), row("F3", "correct"), row("F4", "missing")]
+    counts, blank = links.tally(first)
+    assert counts == {"correct": 2, "extra": 1, "missing": 1} and blank == 0
+    assert links.accuracy(counts) == 0.5
+    second = [row("F1", "correct"), row("F2", "correct"), row("F3", "correct")]
+    assert links.agreement(first, second) == (2, 4)
+    assert links.decide(0.9, 24) == "go"
+    assert links.decide(0.9, 18) == "rethink"
+    assert links.decide(0.59, 30) == "rethink"
+    assert links.decide(0.7, 24).startswith("in between")
+    assert links.accuracy({"correct": 0, "extra": 0, "missing": 0}) is None
+    try:
+        links.tally([row("F1", "maybe")])
+    except ValueError as e:
+        assert "maybe" in str(e)
+    else:
+        raise AssertionError("unknown verdict accepted")
