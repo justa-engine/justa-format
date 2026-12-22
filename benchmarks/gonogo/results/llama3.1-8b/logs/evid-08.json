@@ -1,0 +1,162 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Table 2 reports 48 correct answers.\nF2: Table 2 covers 60 questions.\nF3: The abstract claims 80% accuracy.\nF4: The paper uses five datasets.\n\nQuestion: Does the abstract's claim match table 2?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_54f6pzuq",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The abstract matches Table 2.\",\"premises\":[\"F1\",\"F3\"],\"rule\":\"compare\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_54f6pzuq",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_vocjtzhy",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F3\"],\"rule\":\"calculate_percentage\",\"text\":\"Calculate the percentage of correct answers in Table 2.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_vocjtzhy",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ni3rvgvq",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"C2\"],\"rule\":\"compare\",\"text\":\"Compare the calculated percentage with the abstract\u2019s claim.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ni3rvgvq",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "finish\n\nThe answer is: no"
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_2ukkb7me",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The abstract matches Table 2.\",\"premises\":\"[\\\"F1\\\", \\\"F3\\\"]\",\"rule\":\"compare\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_2ukkb7me",
+  "content": "ERROR: premises must be a non-empty list of IDs. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_es1g6j9x",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"Calculate the percentage of correct answers in Table 2.\",\"premises\":[\"F1\"],\"rule\":\"calculate_percentage\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_es1g6j9x",
+  "content": "C4"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_phy6dkki",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"C4\"],\"rule\":\"divide\",\"text\":\"Calculate the accuracy of Table 2.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_phy6dkki",
+  "content": "C5"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_s7hpt7j1",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F3\",\"C5\"],\"rule\":\"compare\",\"text\":\"Compare the calculated percentage with the abstract\u2019s claim.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_s7hpt7j1",
+  "content": "C6"
+ },
+ {
+  "role": "assistant",
+  "content": "finish\n\nThe answer is: no"
+ }
+]

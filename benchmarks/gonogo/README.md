@@ -79,6 +79,10 @@ Each run is kept in `results/`, failures included.
 | Model | Outcomes right | Essential | One of two | Irrelevant | Fact recall / precision | Link accuracy | Reading |
 |---|---|---|---|---|---|---|---|
 | [`qwen2.5:3b-instruct`](results/qwen2.5-3b-instruct/) (3B, 12-turn cap) | 4/30 | 3/18 | 0/7 | 1/5 | 25% / 93% | not checked yet | Rethink for this model. It mostly passes claim text where the tools expect claim IDs. |
+| [`qwen2.5:7b-instruct`](results/qwen2.5-7b-instruct/) (7B, 12-turn cap) | 22/30 | 13/18 | 4/7 | 5/5 | 70% / 100% | not checked yet | In between on outcomes. 28 of 30 tasks finish; wrong outcomes come mostly from conclusions linked to only some of their facts. |
+| [`llama3.1:8b`](results/llama3.1-8b/) (8B, 12-turn cap) | 0/30 | 0/18 | 0/7 | 0/5 | 2% / 100% | not meaningful | Did not reach the skill under test: 1 of 30 tasks finish, mostly because tool calls come back as plain text. |
 
-The planned 8B model has not been run yet, so the go / no-go decision is still
-open.
+The 7B and 8B runs used Lambda Cloud GPUs with the same runner and settings as
+the 3B run. Link accuracy is not checked for any run yet, so the go / no-go
+decision is still open. Under the decision rule, the 7B result calls for
+improving the prompt and repair loop and rerunning once.

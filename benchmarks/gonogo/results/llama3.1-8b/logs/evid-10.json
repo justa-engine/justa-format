@@ -1,0 +1,182 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Lab 1 measured the sample's melting point as 156 degrees.\nF2: Lab 2 measured the sample's melting point as 156 degrees.\nF3: The pure compound melts at 156 degrees.\nF4: A sample passes if its melting point matches the pure compound.\n\nQuestion: Does the sample pass?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_3d45aeif",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The sample passes.\",\"premises\":[\"F1\",\"F4\"],\"rule\":\"apply_rule\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_3d45aeif",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_8hlibi0a",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"F3\",\"F4\"],\"rule\":\"apply_rule\",\"text\":\"The sample passes.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_8hlibi0a",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_mvui282y",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F3\",\"F4\"],\"rule\":\"add_support\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_mvui282y",
+  "content": "ERROR: missing argument 'text'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ooyojq3f",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The sample passes.\",\"premises\":[\"F1\",\"F2\",\"F3\",\"F4\"],\"rule\":\"conjunction\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ooyojq3f",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "finish\nyes"
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_vqinu0tw",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The sample passes.\",\"premises\":\"[\\\"F1\\\", \\\"F4\\\"]\",\"rule\":\"apply_rule\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_vqinu0tw",
+  "content": "ERROR: premises must be a non-empty list of IDs. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_hvewihcw",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\"],\"rule\":\"apply_rule\",\"text\":\"The sample passes.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_hvewihcw",
+  "content": "C4"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_txzilbtf",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\"],\"rule\":\"apply_rule\",\"text\":\"The sample passes.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_txzilbtf",
+  "content": "C5"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_wg89xcwo",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F3\"],\"rule\":\"apply_rule\",\"text\":\"The sample passes.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_wg89xcwo",
+  "content": "C6"
+ },
+ {
+  "role": "assistant",
+  "content": "finish\nyes"
+ }
+]

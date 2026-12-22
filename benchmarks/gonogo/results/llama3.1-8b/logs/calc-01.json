@@ -1,0 +1,162 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The dataset has 12,000 rows.\nF2: 15% of the rows are duplicates.\nF3: Duplicates were removed before training.\nF4: Training used a batch size of 40.\n\nQuestion: How many batches are in one epoch?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_vn44zgc1",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"One epoch has 300 batches.\",\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_vn44zgc1",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "The number of batches in one epoch is 300."
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ztjah3sv",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"One epoch has 300 batches.\",\"premises\":\"[\\\"F1\\\", \\\"F2\\\"]\",\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ztjah3sv",
+  "content": "ERROR: premises must be a non-empty list of IDs. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_i1ncddy2",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\",\"text\":\"12,000 * 0.15 = 1800.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_i1ncddy2",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_z084floo",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F3\"],\"rule\":\"conclude\",\"text\":\"Duplicates were removed before training.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_z084floo",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ubsxoo6n",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F4\"],\"rule\":\"conclude\",\"text\":\"Training used a batch size of 40.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ubsxoo6n",
+  "content": "C4"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_7j9xtigc",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"12,000 - 1800 = 11,200.\",\"premises\":[\"F1\",\"C2\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_7j9xtigc",
+  "content": "C5"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ygm8nohv",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"C5\",\"F4\"],\"rule\":\"compute\",\"text\":\"11200 / 40 = 280.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ygm8nohv",
+  "content": "C6"
+ },
+ {
+  "role": "assistant",
+  "content": "finish \n\nThe answer is: 280"
+ }
+]

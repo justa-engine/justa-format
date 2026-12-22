@@ -1,0 +1,218 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: If the alarm sounds, the building is evacuated.\nF2: If the building is evacuated, the exam is postponed.\nF3: The alarm sounded.\nF4: The exam has 40 questions.\n\nQuestion: Is the exam postponed?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_nfor28ut",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The exam is postponed.\",\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_nfor28ut",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "The final answer is C1."
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_gjrjej4v",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The alarm sounded.\",\"premises\":[\"F3\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_gjrjej4v",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_cdzc8g11",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"C2\"],\"rule\":\"compute\",\"text\":\"The exam is postponed.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_cdzc8g11",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ioc35bqt",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"C2\"],\"rule\":\"compute\",\"text\":\"The building is evacuated.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ioc35bqt",
+  "content": "C4"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_g1b0xyd8",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F3\",\"F4\"],\"rule\":\"compute\",\"text\":\"The alarm sounded.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_g1b0xyd8",
+  "content": "C5"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_1kso4m5f",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The exam is postponed.\",\"premises\":[\"F2\",\"C5\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_1kso4m5f",
+  "content": "C6"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_5ofav428",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"rule\":\"compute\",\"text\":\"The building is evacuated.\",\"premises\":[\"F1\",\"C3\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_5ofav428",
+  "content": "C7"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_g18i0bd3",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\",\"C6\"],\"rule\":\"compute\",\"text\":\"The exam is postponed.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_g18i0bd3",
+  "content": "C8"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_glv6mr3l",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_glv6mr3l",
+  "content": "ERROR: missing argument 'claim'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ghxyte0c",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"claim\":\"The exam is postponed.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ghxyte0c",
+  "content": "ERROR: unknown claim 'The exam is postponed.'. No retries left; the task ends."
+ }
+]

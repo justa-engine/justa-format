@@ -1,0 +1,58 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Every paper accepted this year must release its code.\nF2: Paper 17 was accepted this year.\nF3: Paper 17 has four authors.\nF4: Released code must have an open licence.\n\nQuestion: Must the code of paper 17 have an open licence?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_nw3n8sbx",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\",\"text\":\"Paper 17 must release its code.\"}"
+    }
+   },
+   {
+    "id": "call_lw8s3nnu",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F4\",\"C1\"],\"rule\":\"compute\",\"text\":\"The code of paper 17 must have an open licence.\"}"
+    }
+   },
+   {
+    "id": "call_aeemkfz4",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_nw3n8sbx",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_lw8s3nnu",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_aeemkfz4",
+  "content": "done"
+ }
+]

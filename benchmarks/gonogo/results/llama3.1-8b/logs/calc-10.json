@@ -1,0 +1,188 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The room is a rectangle 6 m long.\nF2: The room is 4 m wide.\nF3: The floor plan gives the floor area as 24 square metres.\nF4: One tin of paint covers 8 square metres.\n\nQuestion: How many tins are needed for one coat on the floor?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_s96tq3uc",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"One tin is needed for every 8 square meters.\",\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_4t0ourh2",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"24 divided by 8 equals 3.\",\"premises\":[\"F3\",\"F4\"],\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_ci7ca3ej",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"Three tins are needed for one coat on the floor.\",\"premises\":[\"C1\",\"C2\"],\"rule\":\"apply_rule\"}"
+    }
+   },
+   {
+    "id": "call_sqmt22tb",
+    "index": 3,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"3\",\"claim\":\"Three tins are needed for one coat on the floor.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_s96tq3uc",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_4t0ourh2",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ci7ca3ej",
+  "content": "C3"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_sqmt22tb",
+  "content": "ERROR: unknown claim 'Three tins are needed for one coat on the floor.'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "The answer is 3."
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ogk3w6zu",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The area of a rectangle is length times width.\",\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_6iaxmbe3",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"rule\":\"compare\",\"text\":\"24 equals 6 times 4.\",\"premises\":[\"F3\"]}"
+    }
+   },
+   {
+    "id": "call_xqrnvirx",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"claim\":\"C1\"}"
+    }
+   },
+   {
+    "id": "call_tfeunq1k",
+    "index": 3,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"24 divided by 8 equals 3.\",\"premises\":[\"F3\"],\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_1ynp2r2j",
+    "index": 4,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C2\",\"premises\":[\"F3\",\"F4\"]}"
+    }
+   },
+   {
+    "id": "call_da34if7t",
+    "index": 5,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"C1\",\"C2\"],\"rule\":\"apply_rule\",\"text\":\"Three tins are needed for one coat on the floor.\"}"
+    }
+   },
+   {
+    "id": "call_l00g93ys",
+    "index": 6,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"claim\":\"Three tins are needed for one coat on the floor.\",\"answer\":\"3\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ogk3w6zu",
+  "content": "C4"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_6iaxmbe3",
+  "content": "C5"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_xqrnvirx",
+  "content": "added support to C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_tfeunq1k",
+  "content": "C6"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_1ynp2r2j",
+  "content": "added support to C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_da34if7t",
+  "content": "C7"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_l00g93ys",
+  "content": "ERROR: unknown claim 'Three tins are needed for one coat on the floor.'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "The answer is 3."
+ }
+]

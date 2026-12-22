@@ -1,0 +1,64 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The contract ends on 30 September 2027.\nF2: Notice must be given at least 90 days before the contract ends.\nF3: Dana gave notice on 10 August 2027.\nF4: The contract was signed in Lisbon.\n\nQuestion: Was the notice on time?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ykcixs4d",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\",\"text\":\"The last day to give notice is 30 June 2027.\"}"
+    }
+   },
+   {
+    "id": "call_0w2x0c7w",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F3\",\"C1\"],\"rule\":\"compare\",\"text\":\"Dana's notice was not on time.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ykcixs4d",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_0w2x0c7w",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_kcu1the3",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"no\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_kcu1the3",
+  "content": "done"
+ }
+]

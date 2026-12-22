@@ -1,0 +1,90 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The scale shows that the box weighs 18 kg.\nF2: The shipping label says that the box weighs 18 kg.\nF3: The courier accepts boxes up to 20 kg.\nF4: The box is going to Oslo.\n\nQuestion: Is the box within the courier's weight limit?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_9wfli99o",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"compare\",\"text\":\"The box weighs 18 kg, which is below the 20 kg limit.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_9wfli99o",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_o5ksb5ij",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"rule\":\"compute\",\"text\":\"Since the box weighs 18 kg and the courier accepts boxes up to 20 kg, the box is within the weight limit.\",\"premises\":[\"F3\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_o5ksb5ij",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_pzrecke4",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"premises\":[\"F1\"],\"claim\":\"C1\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_pzrecke4",
+  "content": "added support to C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_tntodlat",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_tntodlat",
+  "content": "done"
+ }
+]

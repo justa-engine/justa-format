@@ -1,0 +1,82 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Commit 3f9c makes the loader fill null labels.\nF2: Run 42 used commit 3f9c.\nF3: Filling null labels changes the label counts.\nF4: Run 42 took 50 minutes.\n\nQuestion: Did run 42 use changed label counts?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_qkecsoou",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"Run 42 used changed label counts.\",\"premises\":[\"F2\",\"F1\",\"F3\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_qkecsoou",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "The answer is: C1"
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_9vhz624x",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"Run 42 used changed label counts.\",\"premises\":\"[\\\"F2\\\", \\\"F1\\\", \\\"F3\\\"]\",\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_9vhz624x",
+  "content": "ERROR: premises must be a non-empty list of IDs. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_kwbrlxst",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The final answer is C1.\",\"premises\":[\"C1\"],\"rule\":\"finish\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_kwbrlxst",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "The answer is: no"
+ }
+]

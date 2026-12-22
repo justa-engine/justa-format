@@ -1,0 +1,82 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: A release can ship once its tests pass and at least one reviewer approves.\nF2: The tests passed.\nF3: Ada, a reviewer, approved the release.\nF4: Ben, a reviewer, approved the release.\n\nQuestion: Can the release ship?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_9lkih08g",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The release can ship.\",\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_9lkih08g",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "Since F2 and F3 are true, we can conclude that the tests passed and at least one reviewer approved. Therefore, by F1, the release can ship.\n\n{\"name\": \"finish\", \"parameters\": {\"conclusion\":\"yes\"}}"
+ },
+ {
+  "role": "user",
+  "content": "Use the tools. Call finish when done."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_yuo2fc63",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\",\"text\":\"The release can ship.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_yuo2fc63",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_ho4be262",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F4\"],\"rule\":\"compute\",\"text\":\"The release can ship.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_ho4be262",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "Since F2 and F4 are true, we can conclude that the tests passed and at least one reviewer approved. Therefore, by F1, the release can ship.\n\n{\"name\": \"add_support\", \"parameters\": {\"premises\":[\"F1\",\"F2\",\"F4\"],\"rule\":\"compute\",\"text\":\"The release can ship.\"}}"
+ }
+]

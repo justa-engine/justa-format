@@ -1,0 +1,86 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: One server handles 300 requests per second.\nF2: Peak load is 2,100 requests per second.\nF3: One spare server is always kept on top of those needed.\nF4: The servers were bought in 2024.\n\nQuestion: How many servers are needed at peak, including the spare?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_otkbsqwk",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"At peak load, we need 7 servers.\",\"premises\":[\"F1\",\"F2\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_eh4vnmy0",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"C1\"],\"rule\":\"apply_rule\",\"text\":\"To handle 2,100 requests per second at 300 requests per server, we calculate 2100 / 300 = 7 servers.\"}"
+    }
+   },
+   {
+    "id": "call_usbd68nt",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"C1\"],\"rule\":\"apply_rule\",\"text\":\"Including the spare, we need 8 servers at peak load.\"}"
+    }
+   },
+   {
+    "id": "call_n9ojc3n4",
+    "index": 3,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"C2\",\"premises\":[\"F3\",\"C1\"]}"
+    }
+   },
+   {
+    "id": "call_4ue3qac0",
+    "index": 4,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"8\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_otkbsqwk",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_eh4vnmy0",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_usbd68nt",
+  "content": "C3"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_n9ojc3n4",
+  "content": "added support to C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_4ue3qac0",
+  "content": "done"
+ }
+]

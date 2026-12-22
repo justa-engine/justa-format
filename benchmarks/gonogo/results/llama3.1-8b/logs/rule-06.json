@@ -1,0 +1,190 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Every paper accepted this year must release its code.\nF2: Paper 17 was accepted this year.\nF3: Paper 17 has four authors.\nF4: Released code must have an open licence.\n\nQuestion: Must the code of paper 17 have an open licence?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_uemwxeyj",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The code of paper 17 must have an open licence.\",\"premises\":[\"F1\",\"F2\"],\"rule\":\"apply_rule\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_uemwxeyj",
+  "content": "C1"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_pzljgezv",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\"],\"rule\":\"conclusion\",\"text\":\"Every paper accepted this year must release its code.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_pzljgezv",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_zfr8p0pq",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F2\"],\"rule\":\"modus ponens\",\"text\":\"Paper 17 was accepted this year.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_zfr8p0pq",
+  "content": "C3"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_de4ww5dy",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"conclusion\",\"text\":\"The code of paper 17 must be released.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_de4ww5dy",
+  "content": "C4"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_8yz7ygat",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F3\"],\"rule\":\"conclusion\",\"text\":\"Paper 17 has four authors.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_8yz7ygat",
+  "content": "C5"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_nksh1o7i",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"rule\":\"conclusion\",\"text\":\"Released code must have an open licence.\",\"premises\":[\"F4\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_nksh1o7i",
+  "content": "C6"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_n7brqwt7",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"C2\",\"C4\"],\"rule\":\"modus ponens\",\"text\":\"The code of paper 17 must be released and have an open licence.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_n7brqwt7",
+  "content": "C7"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_qv7piowz",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"premises\":[\"F1\",\"F3\",\"F4\"],\"claim\":\"The code of paper 17 must have an open licence.\",\"rule\":\"conclusion\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_qv7piowz",
+  "content": "ERROR: unknown claim 'The code of paper 17 must have an open licence.'. Fix the call and try once more."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_h97u142f",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "add_support",
+     "arguments": "{\"claim\":\"The code of paper 17 must have an open licence.\",\"premises\":[\"C1\",\"F3\",\"F4\"],\"rule\":\"conclusion\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_h97u142f",
+  "content": "ERROR: unknown claim 'The code of paper 17 must have an open licence.'. No retries left; the task ends."
+ }
+]

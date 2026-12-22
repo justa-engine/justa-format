@@ -1,0 +1,64 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: The train leaves at 09:20.\nF2: The journey takes 2 hours 35 minutes.\nF3: The walk from the station to the venue takes 15 minutes.\nF4: The talk starts at 12:30.\n\nQuestion: How many minutes before the talk does she reach the venue?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_dq3rsszv",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\",\"text\":\"The train arrives at 12:05.\"}"
+    }
+   },
+   {
+    "id": "call_gk6gd8t4",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"rule\":\"compare\",\"text\":\"She reaches the venue at 11:50, which is 10 minutes before the talk starts.\",\"premises\":[\"F4\",\"C1\"]}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_dq3rsszv",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_gk6gd8t4",
+  "content": "C2"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_k9m2ge16",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"10\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_k9m2ge16",
+  "content": "done"
+ }
+]

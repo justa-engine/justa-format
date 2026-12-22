@@ -1,0 +1,58 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: Commit 3f9c makes the loader fill null labels.\nF2: Run 42 used commit 3f9c.\nF3: Filling null labels changes the label counts.\nF4: Run 42 took 50 minutes.\n\nQuestion: Did run 42 use changed label counts?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_jpkgkoyl",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\"],\"rule\":\"apply_rule\",\"text\":\"Run 42 used commit 3f9c which makes the loader fill null labels.\"}"
+    }
+   },
+   {
+    "id": "call_f6h92hxr",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F3\",\"C1\"],\"rule\":\"apply_rule\",\"text\":\"Since run 42 used commit 3f9c and filling null labels changes the label counts, run 42 used changed label counts.\"}"
+    }
+   },
+   {
+    "id": "call_yde8ihmv",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"yes\",\"claim\":\"C2\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_jpkgkoyl",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_f6h92hxr",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_yde8ihmv",
+  "content": "done"
+ }
+]

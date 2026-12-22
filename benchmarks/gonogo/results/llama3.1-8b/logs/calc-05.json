@@ -1,0 +1,86 @@
+[
+ {
+  "role": "system",
+  "content": "You solve a problem using only the numbered facts you are given.\nRecord every conclusion with the derive tool, one step at a time.\nIn \"premises\", list every fact or earlier claim the step needs, and nothing else.\nIf a claim can also be reached in a second, independent way, record it with add_support.\nIgnore facts that do not matter.\nWhen done, call finish. Give the answer as a number, \"yes\", \"no\" or a month name only.\n"
+ },
+ {
+  "role": "user",
+  "content": "Facts:\nF1: A GPU costs 2.50 dollars per hour.\nF2: Each run takes 4 hours on one GPU.\nF3: The plan has 3 configurations with 5 runs each.\nF4: The budget is 200 dollars.\n\nQuestion: How many dollars are left after the plan?"
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_t8pekeml",
+    "index": 0,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The plan costs 300 dollars.\",\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_8lnvi84j",
+    "index": 1,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"There are 15 runs in total.\",\"premises\":[\"F3\"],\"rule\":\"compute\"}"
+    }
+   },
+   {
+    "id": "call_6fnegy3n",
+    "index": 2,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"premises\":[\"F1\",\"F2\",\"F3\"],\"rule\":\"combine\",\"text\":\"The plan costs 75 dollars per hour.\"}"
+    }
+   },
+   {
+    "id": "call_yknecl0h",
+    "index": 3,
+    "type": "function",
+    "function": {
+     "name": "derive",
+     "arguments": "{\"text\":\"The total cost of the plan is 225 dollars.\",\"premises\":[\"F4\",\"F5\"],\"rule\":\"compare\"}"
+    }
+   },
+   {
+    "id": "call_fcpqus1y",
+    "index": 4,
+    "type": "function",
+    "function": {
+     "name": "finish",
+     "arguments": "{\"answer\":\"75\",\"claim\":\"The plan costs 75 dollars per hour.\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_t8pekeml",
+  "content": "C1"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_8lnvi84j",
+  "content": "C2"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_6fnegy3n",
+  "content": "C3"
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_yknecl0h",
+  "content": "ERROR: unknown ID(s): F5. Fix the call and try once more."
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_fcpqus1y",
+  "content": "ERROR: unknown claim 'The plan costs 75 dollars per hour.'. No retries left; the task ends."
+ }
+]
